@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T16:07:24.317Z",
+ "generated": "2026-11-28T22:08:05.100Z",
  "meaning": {
   "downloads": "Completed downloads counted by GitHub. No geography.",
   "updates": "The macOS updater fetching the zip — not a person installing.",
@@ -635,7 +635,7 @@
   {
    "name": "latest-mac.yml",
    "tag": "v1.5.6",
-   "count": 13,
+   "count": 14,
    "published": "2026-11-14T18:39:10Z"
   },
   {
@@ -1211,21 +1211,21 @@
  ],
  "active": {
   "reachable": true,
-  "total": 48,
+  "total": 49,
   "byMonth": {
    "2026-09": 16,
    "2026-10": 13,
-   "2026-11": 19
+   "2026-11": 20
   },
   "byCountry": {
-   "US": 43,
+   "US": 44,
    "PL": 1,
    "DE": 4
   },
   "window": {
    "reachable": true,
    "days": 90,
-   "total": 50,
+   "total": 51,
    "byDay": {
     "20260908": 3,
     "20260909": 1,
@@ -1261,16 +1261,17 @@
     "20261120": 1,
     "20261122": 2,
     "20261123": 3,
-    "20261124": 3
+    "20261124": 3,
+    "20261128": 1
    },
    "byVersion": {
     "1.5.3": 2,
     "1.5.4": 6,
     "1.5.5": 31,
-    "1.5.6": 11
+    "1.5.6": 12
    },
    "byPlatform": {
-    "mac": 22,
+    "mac": 23,
     "win": 28
    }
   }
