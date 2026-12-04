@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T17:17:21.601Z",
+ "generated": "2026-12-04T15:51:23.534Z",
  "meaning": {
   "downloads": "Completed downloads counted by GitHub. No geography.",
   "updates": "The macOS updater fetching the zip — not a person installing.",
@@ -654,6 +654,12 @@
    },
    {
     "date": "2026-12-03",
+    "mac": 220,
+    "pc": 190,
+    "upd": 15
+   },
+   {
+    "date": "2026-12-04",
     "mac": 220,
     "pc": 190,
     "upd": 15
