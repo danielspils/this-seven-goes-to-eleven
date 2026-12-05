@@ -14,7 +14,7 @@
 //
 // Preview without sending:  node scripts/download-report.mjs --dry-run
 import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
-import { tally, hasActivity, renderBody, htmlBody, subject, version, ctaBullet, shouldStandDown } from './download-report-lib.mjs';
+import { tally, splitOld, hasActivity, renderBody, htmlBody, subject, version, ctaBullet, shouldStandDown } from './download-report-lib.mjs';
 
 const APP_REPO = 'danielspils/crumar-seven-editor'; // downloads live there
 const SNAPSHOT = '.github/download-stats.json';
@@ -124,7 +124,7 @@ const rows = Object.entries(current).map(([id, a]) => ({
   ...a, before: previous[id]?.count ?? 0,
 }));
 
-const { delta, lifetime, ignored } = tally(rows);
+const { delta: rawDelta, lifetime, ignored } = tally(rows);
 
 // WHAT "LATEST" IS, resolved rather than written down: the newest release at
 // report time. Sorted by version rather than trusting the API's order, so a
@@ -132,6 +132,10 @@ const { delta, lifetime, ignored } = tally(rows);
 // current — which would disarm the one anomaly this email can detect.
 const latest = version([...releases]
   .sort((a, b) => versionKey(b.tag_name) - versionKey(a.tag_name))[0]?.tag_name);
+
+// Only the current release counts as new; old-version movement is a crawler
+// walking the releases page. See splitOld() in the lib.
+const { current: delta, old } = splitOld(rawDelta, latest);
 
 function versionKey(tag) {
   const [maj = 0, min = 0, pat = 0] = String(tag || '')
@@ -175,7 +179,7 @@ if (!hasActivity({ delta })) {
 // The links ride on the TEXT half here; htmlBody adds its own anchored
 // copy, so renderBody stays purely the report and the tests that pin its
 // shape are not reading a footer they do not care about.
-const body = `${renderBody({ since, delta, lifetime, latest, press, installs })}\n${ctaBullet()}\n`;
+const body = `${renderBody({ since, delta, lifetime, latest, press, installs, old })}\n${ctaBullet()}\n`;
 console.log(body);
 if (ignored.total > 0) {
   // JOB LOG ONLY — this line is printed after the body and is never part of

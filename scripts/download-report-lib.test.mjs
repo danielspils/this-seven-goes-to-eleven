@@ -551,3 +551,23 @@ test('no installs section until the first one is counted', () => {
     assert.doesNotMatch(body, /NEW INSTALLS/);
   }
 });
+
+// ── Only the current release counts as new (2026-12-05) ─────────────────
+import { splitOld } from './download-report-lib.mjs';
+
+test('a crawler walking old releases is split off, not counted', () => {
+  const rows = ['1.0.0', '1.1.0', '1.2.0'].map((v) => (
+    { name: `This-Seven-Goes-to-Eleven-${v}-x64-win.exe`, tag: `v${v}`, count: 1, before: 0 }));
+  rows.push({ name: 'This-Seven-Goes-to-Eleven-1.3.0.dmg', tag: 'v1.3.0', count: 1, before: 0 });
+  const { delta: raw, lifetime } = tally(rows);
+  const { current, old } = splitOld(raw, '1.3.0');
+  assert.strictEqual(current.pc.total, 0);
+  assert.strictEqual(current.mac.total, 1, 'the current release still counts');
+  assert.deepStrictEqual(old, { total: 3, mac: 0, pc: 3, macUpdate: 0 });
+  assert.strictEqual(hasActivity({ delta: splitOld(tally(rows.slice(0, 3)).delta, '1.3.0').current }), false,
+    'old-version movement alone sends no email');
+  const body = renderBody({ since: '2026-12-04T15:00:00Z', delta: current, lifetime, latest: '1.3.0', old });
+  assert.match(body, /^ALL DOWNLOADS SINCE 4 DEC +1$/m);
+  assert.match(body, /Old versions: 3 \(PC 3\) — not counted/);
+  assert.strictEqual(lifetime.pc, 3, 'lifetime is untouched');
+});

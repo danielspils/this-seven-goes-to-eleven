@@ -153,6 +153,32 @@ export function tally(rows) {
   return { delta, lifetime, ignored };
 }
 
+// ONLY THE CURRENT RELEASE COUNTS AS NEW (2026-12-05). Buttons and updater
+// always serve the newest release, so a person almost never fetches an old
+// one. Something walking the GitHub releases page does: on 5 Dec exactly one
+// .exe moved on each of eleven old releases (1.0.0 to 1.5.5) and none on the
+// current one, inflating "new downloads" to 11 with nobody behind it. The
+// relay cannot see it; it goes straight to GitHub. So old-version movement is
+// split off here: it is reported on its own line, never in the totals or the
+// subject, and does not by itself send an email. Lifetime is untouched.
+export function splitOld(delta, latest) {
+  const empty = () => ({ total: 0, byVersion: {} });
+  const current = { mac: empty(), pc: empty(), macUpdate: empty() };
+  const old = { total: 0, mac: 0, pc: 0, macUpdate: 0 };
+  for (const kind of ['mac', 'pc', 'macUpdate']) {
+    for (const [v, n] of Object.entries(delta[kind].byVersion)) {
+      if (!latest || v === latest) {
+        current[kind].total += n;
+        current[kind].byVersion[v] = n;
+      } else {
+        old[kind] += n;
+        old.total += n;
+      }
+    }
+  }
+  return { current, old };
+}
+
 // IS THERE ANYTHING TO SAY? The single most important line in this file.
 // Ignored assets do not count, so three updater polls do not produce an email.
 // An email that arrives when nothing happened is one that stops being read,
@@ -334,7 +360,7 @@ export function subject({ delta }) {
 //   { week, weekNote, lifetime, lifetimeStale }
 // where `week` / `lifetime` are byCountry maps or null. A null block prints
 // what it could not read instead of a table — see the notices below.
-export function renderBody({ since, delta, lifetime, latest, press = null, installs = null }) {
+export function renderBody({ since, delta, lifetime, latest, press = null, installs = null, old = null }) {
   const sections = [];
   const sinceLabel = since ? ` SINCE ${formatDate(since).toUpperCase()}` : '';
 
@@ -359,6 +385,13 @@ export function renderBody({ since, delta, lifetime, latest, press = null, insta
     row('Mac', delta.mac.total, offLatest(delta.mac.byVersion, latest)),
     row('PC', delta.pc.total, offLatest(delta.pc.byVersion, latest)),
   ]);
+
+  // Old-version movement, split off by splitOld(). Shown, never counted.
+  if (old && old.total > 0) {
+    const parts = [['Mac', old.mac], ['PC', old.pc], ['Mac updates', old.macUpdate]]
+      .filter(([, n]) => n > 0).map(([l, n]) => `${l} ${n}`).join(', ');
+    sections.push([`${INDENT}Old versions: ${old.total} (${parts}) — not counted, likely a crawler`]);
+  }
 
   sections.push([
     header('ALL DOWNLOADS, LIFETIME', lifetime.mac + lifetime.pc),
