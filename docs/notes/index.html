@@ -5,8 +5,6 @@ title: Notes
 <h1 class="notes-head">Notes</h1>
 <p class="notes-subhead">Thoughts on Seven&#8594;11 and The Crumar Seven</p>
 
-{% include subscribe-form.html %}
-
 <div class="notes-list">
 {% if site.posts.size > 0 %}
 {% for post in site.posts %}
@@ -21,3 +19,11 @@ title: Notes
   <p class="notes-empty">No notes yet — check back soon.</p>
 {% endif %}
 </div>
+
+{% comment %}
+  AT THE BOTTOM, NOT THE TOP (Daniel, 5 Dec 2026). It sat above the list,
+  where it asked people to subscribe before they had read anything. One copy,
+  moved rather than duplicated — the same include still runs at the foot of
+  every individual post (_layouts/post.html).
+{% endcomment %}
+{% include subscribe-form.html %}
