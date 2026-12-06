@@ -28,7 +28,7 @@ Crumar Seven. Ecco: *This Seven Goes to Eleven*!
       <img src="{{ '/assets/img/app-carousel-dark-thumb.jpg' | relative_url }}"
            data-full="{{ '/assets/img/app-carousel-dark.png' | relative_url }}"
            width="640" height="383" loading="lazy"
-           alt="Dark theme: a sampled Venice Grand on bank 2, with the instrument carousel open and a piano either side, ready to page to another sound.">
+           alt="Dark theme: the Seven tab with Bank 1 open, slot 1 Tine Piano selected, and the sound picker showing a Rhodes with an arrow either side to page to another instrument.">
     </button>
   </figure>
   <figure class="shot">
@@ -36,7 +36,7 @@ Crumar Seven. Ecco: *This Seven Goes to Eleven*!
       <img src="{{ '/assets/img/app-carousel-light-thumb.jpg' | relative_url }}"
            data-full="{{ '/assets/img/app-carousel-light.png' | relative_url }}"
            width="640" height="383" loading="lazy"
-           alt="Light theme: the modeled Reed Piano on bank 2, the instrument carousel open, and a keyboard strip showing which keys this sound does not answer to.">
+           alt="Light theme: the Patches tab, seven patches in the library down the left, and the Tine Piano detail on the right with its effects chain all switched off.">
     </button>
   </figure>
   <figure class="shot">
