@@ -47,6 +47,22 @@ Crumar Seven. Ecco: *This Seven Goes to Eleven*!
            alt="Light theme: a Clavi patch showing its filter tabs and pickup switches, with FX1 open on Pedal Wha-Wha.">
     </button>
   </figure>
+  <figure class="shot">
+    <button type="button" class="shot-open" aria-label="Enlarge screenshot">
+      <img src="{{ '/assets/img/app-backup-progress-thumb.jpg' | relative_url }}"
+           data-full="{{ '/assets/img/app-backup-progress.png' | relative_url }}"
+           width="640" height="383" loading="lazy"
+           alt="Dark theme: a backup running over the Seven tab, the instrument's four banks of eight presets drawn as a grid with the slots already read lit, and below it the preset being read now, 30 of 32.">
+    </button>
+  </figure>
+  <figure class="shot">
+    <button type="button" class="shot-open" aria-label="Enlarge screenshot">
+      <img src="{{ '/assets/img/app-backup-done-thumb.jpg' | relative_url }}"
+           data-full="{{ '/assets/img/app-backup-done.png' | relative_url }}"
+           width="640" height="383" loading="lazy"
+           alt="Dark theme: the Backups tab with ten previous backups listed down the left, each of 32 presets, and a modal confirming that 32 presets were backed up to your computer.">
+    </button>
+  </figure>
 </div>
 
 ## What 7/11 can do today
