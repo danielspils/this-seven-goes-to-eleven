@@ -1,486 +1,526 @@
 {
-  "date": "2026-12-05T16:18:06.689Z",
-  "lastSent": "2026-12-05T16:18:06.689Z",
+  "date": "2026-12-06T16:18:48.624Z",
+  "lastSent": "2026-12-06T16:18:48.624Z",
   "assets": {
     "518245243": {
       "name": "This-Seven-Goes-to-Eleven-1.0.0.dmg.blockmap",
       "tag": "v1.0.0",
-      "count": 1
+      "count": 2
     },
     "518245244": {
       "name": "This-Seven-Goes-to-Eleven-1.0.0-universal-mac.zip.blockmap",
       "tag": "v1.0.0",
-      "count": 0
+      "count": 1
     },
     "518245245": {
       "name": "This-Seven-Goes-to-Eleven-1.0.0.dmg",
       "tag": "v1.0.0",
-      "count": 6
+      "count": 7
     },
     "518245246": {
       "name": "This-Seven-Goes-to-Eleven-1.0.0-universal-mac.zip",
       "tag": "v1.0.0",
-      "count": 0
+      "count": 1
     },
     "518245248": {
       "name": "latest-mac.yml",
       "tag": "v1.0.0",
-      "count": 2
+      "count": 3
     },
     "518245251": {
       "name": "This-Seven-Goes-to-Eleven-1.0.0-x64-win.exe",
       "tag": "v1.0.0",
-      "count": 5
+      "count": 6
     },
     "518245253": {
       "name": "latest.yml",
       "tag": "v1.0.0",
-      "count": 4
+      "count": 5
     },
     "518245254": {
       "name": "This-Seven-Goes-to-Eleven-1.0.0-x64-win.exe.blockmap",
       "tag": "v1.0.0",
-      "count": 1
+      "count": 2
     },
     "519631627": {
       "name": "This-Seven-Goes-to-Eleven-1.1.0.dmg",
       "tag": "v1.1.0",
-      "count": 3
+      "count": 4
     },
     "519631628": {
       "name": "This-Seven-Goes-to-Eleven-1.1.0-universal-mac.zip",
       "tag": "v1.1.0",
-      "count": 1
+      "count": 2
     },
     "519631629": {
       "name": "This-Seven-Goes-to-Eleven-1.1.0.dmg.blockmap",
       "tag": "v1.1.0",
-      "count": 0
+      "count": 1
     },
     "519631631": {
       "name": "This-Seven-Goes-to-Eleven-1.1.0-universal-mac.zip.blockmap",
       "tag": "v1.1.0",
-      "count": 1
+      "count": 2
     },
     "519631633": {
       "name": "latest-mac.yml",
       "tag": "v1.1.0",
-      "count": 4
+      "count": 5
     },
     "519631641": {
       "name": "This-Seven-Goes-to-Eleven-1.1.0-x64-win.exe",
       "tag": "v1.1.0",
-      "count": 2
+      "count": 3
     },
     "519631643": {
       "name": "This-Seven-Goes-to-Eleven-1.1.0-x64-win.exe.blockmap",
       "tag": "v1.1.0",
-      "count": 2
+      "count": 3
     },
     "519631644": {
       "name": "latest.yml",
       "tag": "v1.1.0",
-      "count": 2
+      "count": 3
     },
     "521282022": {
       "name": "latest-mac.yml",
       "tag": "v1.2.0",
-      "count": 3
+      "count": 4
     },
     "521282023": {
       "name": "This-Seven-Goes-to-Eleven-1.2.0.dmg.blockmap",
       "tag": "v1.2.0",
-      "count": 0
+      "count": 1
     },
     "521282024": {
       "name": "This-Seven-Goes-to-Eleven-1.2.0.dmg",
       "tag": "v1.2.0",
-      "count": 1
+      "count": 2
     },
     "521282025": {
       "name": "This-Seven-Goes-to-Eleven-1.2.0-universal-mac.zip",
       "tag": "v1.2.0",
-      "count": 2
+      "count": 3
     },
     "521282028": {
       "name": "This-Seven-Goes-to-Eleven-1.2.0-universal-mac.zip.blockmap",
       "tag": "v1.2.0",
-      "count": 2
+      "count": 3
     },
     "521282034": {
       "name": "This-Seven-Goes-to-Eleven-1.2.0-x64-win.exe.blockmap",
       "tag": "v1.2.0",
-      "count": 2
+      "count": 3
     },
     "521282036": {
       "name": "This-Seven-Goes-to-Eleven-1.2.0-x64-win.exe",
       "tag": "v1.2.0",
-      "count": 4
+      "count": 5
     },
     "521282038": {
       "name": "latest.yml",
       "tag": "v1.2.0",
-      "count": 6
+      "count": 7
     },
     "522503832": {
       "name": "This-Seven-Goes-to-Eleven-1.3.0-universal-mac.zip.blockmap",
       "tag": "v1.3.0",
-      "count": 1
+      "count": 2
     },
     "522503833": {
       "name": "This-Seven-Goes-to-Eleven-1.3.0.dmg.blockmap",
       "tag": "v1.3.0",
-      "count": 0
+      "count": 1
     },
     "522503834": {
       "name": "This-Seven-Goes-to-Eleven-1.3.0-universal-mac.zip",
       "tag": "v1.3.0",
-      "count": 1
+      "count": 2
     },
     "522503835": {
       "name": "This-Seven-Goes-to-Eleven-1.3.0.dmg",
       "tag": "v1.3.0",
-      "count": 2
+      "count": 3
     },
     "522503836": {
       "name": "latest-mac.yml",
       "tag": "v1.3.0",
-      "count": 1
+      "count": 2
     },
     "522503852": {
       "name": "This-Seven-Goes-to-Eleven-1.3.0-x64-win.exe.blockmap",
       "tag": "v1.3.0",
-      "count": 1
+      "count": 2
     },
     "522503854": {
       "name": "This-Seven-Goes-to-Eleven-1.3.0-x64-win.exe",
       "tag": "v1.3.0",
-      "count": 4
+      "count": 5
     },
     "522503855": {
       "name": "latest.yml",
       "tag": "v1.3.0",
-      "count": 10
+      "count": 11
     },
     "522862149": {
       "name": "This-Seven-Goes-to-Eleven-1.4.0.dmg.blockmap",
       "tag": "v1.4.0",
-      "count": 0
+      "count": 1
     },
     "522862150": {
       "name": "latest-mac.yml",
       "tag": "v1.4.0",
-      "count": 6
+      "count": 7
     },
     "522862151": {
       "name": "This-Seven-Goes-to-Eleven-1.4.0.dmg",
       "tag": "v1.4.0",
-      "count": 1
+      "count": 2
     },
     "522862153": {
       "name": "This-Seven-Goes-to-Eleven-1.4.0-universal-mac.zip",
       "tag": "v1.4.0",
-      "count": 2
+      "count": 3
     },
     "522862154": {
       "name": "This-Seven-Goes-to-Eleven-1.4.0-universal-mac.zip.blockmap",
       "tag": "v1.4.0",
-      "count": 1
+      "count": 2
     },
     "522862164": {
       "name": "This-Seven-Goes-to-Eleven-1.4.0-x64-win.exe",
       "tag": "v1.4.0",
-      "count": 4
+      "count": 5
     },
     "522862165": {
       "name": "This-Seven-Goes-to-Eleven-1.4.0-x64-win.exe.blockmap",
       "tag": "v1.4.0",
-      "count": 2
+      "count": 3
     },
     "522862166": {
       "name": "latest.yml",
       "tag": "v1.4.0",
-      "count": 38
+      "count": 39
     },
     "526500786": {
       "name": "This-Seven-Goes-to-Eleven-1.5.0-universal-mac.zip",
       "tag": "v1.5.0",
-      "count": 0
+      "count": 1
     },
     "526500787": {
       "name": "This-Seven-Goes-to-Eleven-1.5.0.dmg.blockmap",
       "tag": "v1.5.0",
-      "count": 0
+      "count": 1
     },
     "526500788": {
       "name": "This-Seven-Goes-to-Eleven-1.5.0.dmg",
       "tag": "v1.5.0",
-      "count": 1
+      "count": 2
     },
     "526500789": {
       "name": "This-Seven-Goes-to-Eleven-1.5.0-universal-mac.zip.blockmap",
       "tag": "v1.5.0",
-      "count": 0
+      "count": 1
     },
     "526500790": {
       "name": "latest-mac.yml",
       "tag": "v1.5.0",
-      "count": 1
+      "count": 2
     },
     "526500809": {
       "name": "This-Seven-Goes-to-Eleven-1.5.0-x64-win.exe",
       "tag": "v1.5.0",
-      "count": 2
+      "count": 3
     },
     "526500815": {
       "name": "This-Seven-Goes-to-Eleven-1.5.0-x64-win.exe.blockmap",
       "tag": "v1.5.0",
-      "count": 0
+      "count": 1
     },
     "526500824": {
       "name": "latest.yml",
       "tag": "v1.5.0",
-      "count": 1
+      "count": 2
     },
     "526545988": {
       "name": "This-Seven-Goes-to-Eleven-1.5.1.dmg",
       "tag": "v1.5.1",
-      "count": 1
+      "count": 2
     },
     "526545989": {
       "name": "This-Seven-Goes-to-Eleven-1.5.1-universal-mac.zip",
       "tag": "v1.5.1",
-      "count": 1
+      "count": 2
     },
     "526545990": {
       "name": "This-Seven-Goes-to-Eleven-1.5.1-universal-mac.zip.blockmap",
       "tag": "v1.5.1",
-      "count": 1
+      "count": 2
     },
     "526545991": {
       "name": "latest-mac.yml",
       "tag": "v1.5.1",
-      "count": 3
+      "count": 4
     },
     "526545992": {
       "name": "This-Seven-Goes-to-Eleven-1.5.1.dmg.blockmap",
       "tag": "v1.5.1",
-      "count": 0
+      "count": 1
     },
     "526545993": {
       "name": "This-Seven-Goes-to-Eleven-1.5.1-x64-win.exe",
       "tag": "v1.5.1",
-      "count": 3
+      "count": 4
     },
     "526545995": {
       "name": "This-Seven-Goes-to-Eleven-1.5.1-x64-win.exe.blockmap",
       "tag": "v1.5.1",
-      "count": 1
+      "count": 2
     },
     "526545999": {
       "name": "latest.yml",
       "tag": "v1.5.1",
-      "count": 4
+      "count": 5
     },
     "526578284": {
       "name": "This-Seven-Goes-to-Eleven-1.5.2-universal-mac.zip",
       "tag": "v1.5.2",
-      "count": 1
+      "count": 2
     },
     "526578285": {
       "name": "This-Seven-Goes-to-Eleven-1.5.2-universal-mac.zip.blockmap",
       "tag": "v1.5.2",
-      "count": 1
+      "count": 2
     },
     "526578288": {
       "name": "latest-mac.yml",
       "tag": "v1.5.2",
-      "count": 8
+      "count": 9
     },
     "526578289": {
       "name": "This-Seven-Goes-to-Eleven-1.5.2.dmg",
       "tag": "v1.5.2",
-      "count": 14
+      "count": 15
     },
     "526578291": {
       "name": "This-Seven-Goes-to-Eleven-1.5.2.dmg.blockmap",
       "tag": "v1.5.2",
-      "count": 0
+      "count": 1
     },
     "526578298": {
       "name": "This-Seven-Goes-to-Eleven-1.5.2-x64-win.exe",
       "tag": "v1.5.2",
-      "count": 19
+      "count": 20
     },
     "526578300": {
       "name": "This-Seven-Goes-to-Eleven-1.5.2-x64-win.exe.blockmap",
       "tag": "v1.5.2",
-      "count": 1
+      "count": 2
     },
     "526578313": {
       "name": "latest.yml",
       "tag": "v1.5.2",
-      "count": 21
+      "count": 22
     },
     "550949997": {
       "name": "This-Seven-Goes-to-Eleven-1.5.3-universal-mac.zip",
       "tag": "v1.5.3",
-      "count": 1
+      "count": 2
     },
     "550949999": {
       "name": "This-Seven-Goes-to-Eleven-1.5.3-universal-mac.zip.blockmap",
       "tag": "v1.5.3",
-      "count": 1
+      "count": 2
     },
     "550950000": {
       "name": "This-Seven-Goes-to-Eleven-1.5.3.dmg.blockmap",
       "tag": "v1.5.3",
-      "count": 0
+      "count": 1
     },
     "550950001": {
       "name": "latest-mac.yml",
       "tag": "v1.5.3",
-      "count": 1
+      "count": 2
     },
     "550950002": {
       "name": "This-Seven-Goes-to-Eleven-1.5.3.dmg",
       "tag": "v1.5.3",
-      "count": 2
+      "count": 3
     },
     "550950011": {
       "name": "This-Seven-Goes-to-Eleven-1.5.3-x64-win.exe.blockmap",
       "tag": "v1.5.3",
-      "count": 0
+      "count": 1
     },
     "550950013": {
       "name": "This-Seven-Goes-to-Eleven-1.5.3-x64-win.exe",
       "tag": "v1.5.3",
-      "count": 2
+      "count": 3
     },
     "550950015": {
       "name": "latest.yml",
       "tag": "v1.5.3",
-      "count": 0
+      "count": 1
     },
     "551190619": {
       "name": "This-Seven-Goes-to-Eleven-1.5.4.dmg.blockmap",
       "tag": "v1.5.4",
-      "count": 0
+      "count": 1
     },
     "551190622": {
       "name": "This-Seven-Goes-to-Eleven-1.5.4-universal-mac.zip",
       "tag": "v1.5.4",
-      "count": 1
+      "count": 2
     },
     "551190623": {
       "name": "latest-mac.yml",
       "tag": "v1.5.4",
-      "count": 4
+      "count": 6
     },
     "551190624": {
       "name": "This-Seven-Goes-to-Eleven-1.5.4-universal-mac.zip.blockmap",
       "tag": "v1.5.4",
-      "count": 1
+      "count": 2
     },
     "551190625": {
       "name": "This-Seven-Goes-to-Eleven-1.5.4.dmg",
       "tag": "v1.5.4",
-      "count": 4
+      "count": 5
     },
     "551190637": {
       "name": "This-Seven-Goes-to-Eleven-1.5.4-x64-win.exe",
       "tag": "v1.5.4",
-      "count": 6
+      "count": 7
     },
     "551190639": {
       "name": "This-Seven-Goes-to-Eleven-1.5.4-x64-win.exe.blockmap",
       "tag": "v1.5.4",
-      "count": 2
+      "count": 3
     },
     "551190642": {
       "name": "latest.yml",
       "tag": "v1.5.4",
-      "count": 6
+      "count": 7
     },
     "555491802": {
       "name": "This-Seven-Goes-to-Eleven-1.5.5-universal-mac.zip",
       "tag": "v1.5.5",
-      "count": 4
+      "count": 5
     },
     "555491803": {
       "name": "This-Seven-Goes-to-Eleven-1.5.5.dmg",
       "tag": "v1.5.5",
-      "count": 164
+      "count": 165
     },
     "555491804": {
       "name": "This-Seven-Goes-to-Eleven-1.5.5.dmg.blockmap",
       "tag": "v1.5.5",
-      "count": 1
+      "count": 2
     },
     "555491806": {
       "name": "latest-mac.yml",
       "tag": "v1.5.5",
-      "count": 15
+      "count": 17
     },
     "555491808": {
       "name": "This-Seven-Goes-to-Eleven-1.5.5-universal-mac.zip.blockmap",
       "tag": "v1.5.5",
-      "count": 1
+      "count": 2
     },
     "555491825": {
       "name": "This-Seven-Goes-to-Eleven-1.5.5-x64-win.exe",
       "tag": "v1.5.5",
-      "count": 133
+      "count": 134
     },
     "555491833": {
       "name": "This-Seven-Goes-to-Eleven-1.5.5-x64-win.exe.blockmap",
       "tag": "v1.5.5",
-      "count": 1
+      "count": 2
     },
     "555491835": {
       "name": "latest.yml",
       "tag": "v1.5.5",
-      "count": 48
+      "count": 49
     },
     "748413958": {
       "name": "This-Seven-Goes-to-Eleven-1.5.6.dmg.blockmap",
       "tag": "v1.5.6",
-      "count": 0
+      "count": 1
     },
     "748413959": {
       "name": "This-Seven-Goes-to-Eleven-1.5.6-universal-mac.zip.blockmap",
       "tag": "v1.5.6",
-      "count": 1
+      "count": 2
     },
     "748413963": {
       "name": "This-Seven-Goes-to-Eleven-1.5.6.dmg",
       "tag": "v1.5.6",
-      "count": 21
+      "count": 22
     },
     "748413964": {
       "name": "latest-mac.yml",
       "tag": "v1.5.6",
-      "count": 14
+      "count": 16
     },
     "748413966": {
       "name": "This-Seven-Goes-to-Eleven-1.5.6-universal-mac.zip",
       "tag": "v1.5.6",
-      "count": 1
+      "count": 2
     },
     "748413983": {
       "name": "This-Seven-Goes-to-Eleven-1.5.6-x64-win.exe",
       "tag": "v1.5.6",
-      "count": 17
+      "count": 18
     },
     "748413984": {
       "name": "This-Seven-Goes-to-Eleven-1.5.6-x64-win.exe.blockmap",
       "tag": "v1.5.6",
-      "count": 2
+      "count": 3
     },
     "748413987": {
       "name": "latest.yml",
       "tag": "v1.5.6",
-      "count": 9
+      "count": 10
+    },
+    "837956129": {
+      "name": "This-Seven-Goes-to-Eleven-1.5.7.dmg",
+      "tag": "v1.5.7",
+      "count": 2
+    },
+    "837956134": {
+      "name": "This-Seven-Goes-to-Eleven-1.5.7-universal-mac.zip",
+      "tag": "v1.5.7",
+      "count": 3
+    },
+    "837956135": {
+      "name": "This-Seven-Goes-to-Eleven-1.5.7-universal-mac.zip.blockmap",
+      "tag": "v1.5.7",
+      "count": 2
+    },
+    "837956136": {
+      "name": "This-Seven-Goes-to-Eleven-1.5.7.dmg.blockmap",
+      "tag": "v1.5.7",
+      "count": 2
+    },
+    "837956143": {
+      "name": "latest-mac.yml",
+      "tag": "v1.5.7",
+      "count": 3
+    },
+    "837956206": {
+      "name": "This-Seven-Goes-to-Eleven-1.5.7-x64-win.exe",
+      "tag": "v1.5.7",
+      "count": 2
+    },
+    "837956209": {
+      "name": "This-Seven-Goes-to-Eleven-1.5.7-x64-win.exe.blockmap",
+      "tag": "v1.5.7",
+      "count": 1
+    },
+    "837956214": {
+      "name": "latest.yml",
+      "tag": "v1.5.7",
+      "count": 2
     }
   },
   "press": {

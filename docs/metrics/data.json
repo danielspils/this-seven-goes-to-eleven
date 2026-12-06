@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-05T22:18:17.347Z",
+ "generated": "2026-12-06T16:18:58.406Z",
  "meaning": {
   "downloads": "Completed downloads counted by GitHub. No geography.",
   "updates": "The macOS updater fetching the zip — not a person installing.",
   "active": "Installs that opened the app that day. One ping per install per day, no identifier. Not users, not people, not sales."
  },
  "downloads": {
-  "mac": 220,
-  "pc": 201,
-  "upd": 15,
+  "mac": 234,
+  "pc": 215,
+  "upd": 30,
   "series": [
    {
     "date": "2026-08-18",
@@ -669,6 +669,12 @@
     "mac": 220,
     "pc": 201,
     "upd": 15
+   },
+   {
+    "date": "2026-12-06",
+    "mac": 234,
+    "pc": 215,
+    "upd": 30
    }
   ]
  },
@@ -677,7 +683,7 @@
   {
    "name": "latest-mac.yml",
    "tag": "v1.5.7",
-   "count": 2,
+   "count": 3,
    "published": "2026-12-05T19:32:28Z"
   },
   {
@@ -689,13 +695,13 @@
   {
    "name": "This-Seven-Goes-to-Eleven-1.5.7-universal-mac.zip",
    "tag": "v1.5.7",
-   "count": 2,
+   "count": 3,
    "published": "2026-12-05T19:32:28Z"
   },
   {
    "name": "This-Seven-Goes-to-Eleven-1.5.7-universal-mac.zip.blockmap",
    "tag": "v1.5.7",
-   "count": 1,
+   "count": 2,
    "published": "2026-12-05T19:32:28Z"
   },
   {
@@ -1301,22 +1307,22 @@
  ],
  "active": {
   "reachable": true,
-  "total": 50,
+  "total": 52,
   "byMonth": {
    "2026-09": 16,
    "2026-10": 13,
    "2026-11": 20,
-   "2026-12": 1
+   "2026-12": 3
   },
   "byCountry": {
-   "US": 45,
+   "US": 47,
    "PL": 1,
    "DE": 4
   },
   "window": {
    "reachable": true,
    "days": 90,
-   "total": 52,
+   "total": 54,
    "byDay": {
     "20260908": 3,
     "20260909": 1,
@@ -1354,16 +1360,18 @@
     "20261123": 3,
     "20261124": 3,
     "20261128": 1,
-    "20261201": 1
+    "20261201": 1,
+    "20261205": 2
    },
    "byVersion": {
     "1.5.3": 2,
     "1.5.4": 6,
     "1.5.5": 31,
-    "1.5.6": 13
+    "1.5.6": 14,
+    "1.5.7": 1
    },
    "byPlatform": {
-    "mac": 23,
+    "mac": 25,
     "win": 29
    }
   }
