@@ -32,26 +32,92 @@ main { max-width: 46rem; margin: 0 auto; padding: 0 1.5rem 5rem; }
   display: flex; align-items: center; gap: 1.2rem;
   max-width: 46rem; margin: 0 auto; padding: 0 1.5rem;
 }
+/* THE WORDMARK IS ARTWORK, NOT TYPE (2026-12-06). It was "This <span>Seven</span>
+   Goes to Eleven" set in a system script; it is now _includes/wordmark.svg —
+   outlines traced from Daniel's mock-ups, so the site embeds no font. Every
+   type property that used to size it (font-size, weight, style, letter-spacing,
+   white-space) does nothing to an SVG and is gone. The link box still flexes so
+   the four buttons stay pinned right; the ART carries the size. */
 .wordmark {
-  flex: 1; min-width: 0; white-space: nowrap;
+  flex: 1; min-width: 0;
+  display: flex; align-items: center;
   color: #fff; text-decoration: none;
-  /* The ceiling is in PIXELS on purpose. In rem it depends on the reader's
-     root font size, and at a larger one the wordmark grows past its box and
-     runs underneath the buttons — measured at 32px where 1.7rem was meant to
-     be 27. 26px is the largest that fits beside four buttons. */
-  font-size: clamp(1.05rem, 2.4vw, 26px); font-weight: 500; font-style: italic;
-  letter-spacing: -.01em;
 }
-/* The Crumar script, approximated with a system italic script. Hue comes
-   from the header knob (--seven-hue), so turning it colours the logo. */
-.seven {
-  font-family: "Snell Roundhand", "Brush Script MT", "Segoe Script", cursive;
-  font-style: italic; font-weight: 700;
-  font-size: 1.25em; padding: 0 .12em;
-  color: hsl(var(--seven-hue, 40) 100% 62%);
-  text-shadow:
-    0 0 6px hsl(var(--seven-hue, 40) 100% 55% / .85),
-    0 0 18px hsl(var(--seven-hue, 40) 100% 45% / .5);
+/* The drawing is 10.14:1 (viewBox 14397x1420), so WIDTH is the whole sizing
+   story and the height follows. 330px is the ceiling because the wordmark's
+   share of a 46rem panel-inner is 351px once the knob, the two gaps and the
+   200px button block are taken out — same reasoning the old 26px ceiling had,
+   measured again for a different unit. overflow: visible because the script's
+   S swoops past the box, and because the glow below is a filter on a child. */
+.wordmark-art {
+  width: clamp(150px, 30vw, 330px); height: auto;
+  overflow: visible;
+}
+/* .ink is THIS and GOES TO — the white lettering. It does not light, and it is
+   not an animation target. */
+.wordmark-art .ink { fill: currentColor; }
+
+/* THE KNOB STILL HAS TO DO SOMETHING. It sets --seven-hue and that is its only
+   job, so a hard-coded fill here turns it into a dial that moves and changes
+   nothing. Both lit parts read the hue now, which means turning it lights the
+   script AND the numerals where it used to light only the script. The 38
+   fallback is --logo from the app (#E0A23C), for the moment before knob.js
+   runs and for JS off. */
+.wordmark-art .seven,
+.wordmark-art .eleven {
+  fill: hsl(var(--seven-hue, 38) 100% 62%);
+  /* The rest state, and the whole of it under reduced motion. */
+  filter:
+    drop-shadow(0 0 300px hsl(var(--seven-hue, 38) 100% 55% / .50))
+    drop-shadow(0 0 880px hsl(var(--seven-hue, 38) 100% 45% / .26));
+}
+/* WHY THE BLUR RADII ARE IN THE HUNDREDS: a CSS filter on an SVG child resolves
+   its lengths in USER UNITS, not screen pixels, and this viewBox is 14397 wide
+   inside a 330px box — 1px on screen is ~43.6 units. So 300 and 880 units are
+   the app's own --boot-glow-lit (7px) and --boot-glow-wide (20px) pair, at the
+   same 50%/26% strengths, measured through the scale. They scale with the
+   artwork, which is the point: it moves as one piece now. */
+
+/* The script swells, barely. 9s is slow enough that you notice it only if you
+   look at it. */
+@keyframes seven-swell {
+  0%, 100% {
+    filter:
+      drop-shadow(0 0 300px hsl(var(--seven-hue, 38) 100% 55% / .30))
+      drop-shadow(0 0 880px hsl(var(--seven-hue, 38) 100% 45% / .14));
+  }
+  50% {
+    filter:
+      drop-shadow(0 0 300px hsl(var(--seven-hue, 38) 100% 55% / .50))
+      drop-shadow(0 0 880px hsl(var(--seven-hue, 38) 100% 45% / .26));
+  }
+}
+/* The numerals are a tired bulb: lit and steady for most of two seconds, then
+   a short stutter, then steady again. steps(1, end) because a bulb does not
+   cross-fade — each dip is a hard cut in and a hard cut back. The dips are
+   50ms each and the drop is modest ON PURPOSE: this sits in the corner of the
+   reader's eye for as long as the page is open, and a deep or slow flicker
+   there is an irritation, not a joke. */
+@keyframes eleven-bulb {
+  0%, 76.5%, 81.5% {
+    filter:
+      drop-shadow(0 0 300px hsl(var(--seven-hue, 38) 100% 55% / .50))
+      drop-shadow(0 0 880px hsl(var(--seven-hue, 38) 100% 45% / .26));
+  }
+  74%, 79% {
+    filter:
+      drop-shadow(0 0 300px hsl(var(--seven-hue, 38) 100% 55% / .26))
+      drop-shadow(0 0 880px hsl(var(--seven-hue, 38) 100% 45% / .10));
+  }
+}
+.wordmark-art .seven  { animation: seven-swell 9s ease-in-out infinite; }
+.wordmark-art .eleven { animation: eleven-bulb 2s steps(1, end) infinite; }
+/* NOT OPTIONAL. A flicker is flashing content, and the one thing a reader who
+   has asked for less motion must not get is a light stuttering at them. The
+   rest-state filter above stays, so both parts are still lit — just still. */
+@media (prefers-reduced-motion: reduce) {
+  .wordmark-art .seven,
+  .wordmark-art .eleven { animation: none; }
 }
 
 /* Panel controls: the knob sits left of the headline, the two preset
@@ -150,7 +216,11 @@ main { max-width: 46rem; margin: 0 auto; padding: 0 1.5rem 5rem; }
      floor was wider than a phone and the line ran off the panel. */
   .site-head { padding: 0 .5rem; }
   .site-head .panel-inner { gap: .55rem; padding: 0 .8rem; }
-  .wordmark { font-size: clamp(.9rem, 4.9vw, 1.5rem); }
+  /* Sized from the viewport, as the type was, but as a WIDTH now. The space
+     left beside a 54px knob is viewport - 104px, so 62vw clears it at 320px
+     (198 of 216) and at 375px (232 of 271), and the 260px cap keeps a big
+     phone from overfilling the panel. */
+  .wordmark-art { width: min(62vw, 260px); }
 }
 
 .alum {
