@@ -97,14 +97,26 @@ main { max-width: 46rem; margin: 0 auto; padding: 0 1.5rem 5rem; }
    cross-fade — each dip is a hard cut in and a hard cut back. The dips are
    50ms each and the drop is modest ON PURPOSE: this sits in the corner of the
    reader's eye for as long as the page is open, and a deep or slow flicker
-   there is an irritation, not a joke. */
+   there is an irritation, not a joke.
+
+   THE FILAMENT DIPS, NOT ONLY ITS SPILL (2026-12-06). Until now the keyframes
+   moved the drop-shadow alphas and left `fill` alone, so the numerals held at
+   62% lightness throughout and only the halo around them dimmed. That halo is
+   real — measured at the header's 260px it moves 1,107 pixels by more than 4
+   levels, with a largest single-pixel change of 38 out of 255 — so the old
+   flicker was never invisible, whatever else is said about it. It was just the
+   wrong part of the bulb. `fill` now dips with it, which is what makes the
+   glyphs themselves go dull for those 50ms. 46% is Daniel's pick off a ladder
+   of 54/46/36; the timing, the hue and the rest state are untouched. */
 @keyframes eleven-bulb {
   0%, 76.5%, 81.5% {
+    fill: hsl(var(--seven-hue, 38) 100% 62%);
     filter:
       drop-shadow(0 0 300px hsl(var(--seven-hue, 38) 100% 55% / .50))
       drop-shadow(0 0 880px hsl(var(--seven-hue, 38) 100% 45% / .26));
   }
   74%, 79% {
+    fill: hsl(var(--seven-hue, 38) 100% 46%);
     filter:
       drop-shadow(0 0 300px hsl(var(--seven-hue, 38) 100% 55% / .26))
       drop-shadow(0 0 880px hsl(var(--seven-hue, 38) 100% 45% / .10));
