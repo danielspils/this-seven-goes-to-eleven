@@ -34,7 +34,15 @@
   // dimmed screen and sat there waiting for an image (Daniel, 2026-08-12).
   const shots = openers.map((o) => {
     const img = o.querySelector('img');
-    return { thumb: img.src, full: img.dataset.full || img.src, alt: img.alt };
+    // currentSrc, NOT src, BECAUSE ONE OF THESE IS IN A <picture>. The first
+    // shot is an animated GIF with a reduced-motion <source> serving a still
+    // instead; `src` always reports the GIF, so a reader who asked for less
+    // motion would get the animation back the moment they opened the
+    // lightbox — in the one place it fills the screen. currentSrc is what the
+    // browser actually chose. It falls back to src for the plain <img> shots
+    // and for a currentSrc not yet resolved.
+    const thumb = img.currentSrc || img.src;
+    return { thumb, full: img.dataset.full || thumb, alt: img.alt };
   });
   let index = 0;
 

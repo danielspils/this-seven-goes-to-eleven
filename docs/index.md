@@ -25,10 +25,21 @@ Crumar Seven. Ecco: *This Seven Goes to Eleven*!
 <div class="shots">
   <figure class="shot">
     <button type="button" class="shot-open" aria-label="Enlarge screenshot">
-      <img src="{{ '/assets/img/app-carousel-dark-thumb.jpg' | relative_url }}"
-           data-full="{{ '/assets/img/app-carousel-dark.png' | relative_url }}"
-           width="640" height="383" loading="lazy"
-           alt="Dark theme: the Seven tab with Bank 1 open, slot 1 Tine Piano selected, and the sound picker showing a Rhodes with an arrow either side to page to another instrument.">
+      <!-- A LOOPING GIF THAT STILL ANSWERS prefers-reduced-motion. A GIF
+           cannot be stopped by CSS, but it can be NOT SERVED: a <picture>
+           source matching the reduced-motion query hands the browser a still
+           JPEG instead, and the animation is never downloaded or started.
+           The <img> stays an <img> on purpose — assets/js/shot.js finds each
+           opener's image with querySelector('img'), so a <video> here would
+           return null and break the lightbox for all five shots. -->
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)"
+                srcset="{{ '/assets/img/app-carousel-dark-still.jpg' | relative_url }}">
+        <img src="{{ '/assets/img/app-carousel-dark.gif' | relative_url }}"
+             data-full="{{ '/assets/img/app-carousel-dark.png' | relative_url }}"
+             width="640" height="383" loading="lazy"
+             alt="Dark theme, animated: the sound picker turns through the instruments on the connected Seven — an electric piano, a synth piano, then a vibraphone — each sliding out as the next comes forward, with the effects chain listed alongside.">
+      </picture>
     </button>
   </figure>
   <figure class="shot">
