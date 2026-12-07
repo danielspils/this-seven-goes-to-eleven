@@ -346,10 +346,29 @@ main li { margin: .3rem 0; }
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
 }
-.shot { position: relative; margin: 0; flex: 1 1 0; min-width: 0; scroll-snap-align: start; }
+/* THE FLOOR IS WHERE `min-width: 0` USED TO BE, and that zero was the whole
+   bug. `flex: 1 1 0` divides the column between however many shots there are,
+   so adding a fifth took all of them to 131x77 — a row of thumbnails. The
+   floor stops the shrinking and .shots scrolls instead, which it was already
+   set up to do (overflow-x: auto) and had simply never had to on desktop.
+
+   15rem RATHER THAN 14, AND THE REASON IS NOT THE PICTURE SIZE. The column is
+   a FIXED 688px at every desktop width — measured at 760, 1280 and 1920, all
+   688 — so `flex-grow` can never act here and the strip always scrolls. That
+   makes the floor decide how many shots land in view, and 14rem (224px) is
+   the one value to avoid: 3 x 224 + 2 gaps = 688 exactly, so three sit flush
+   to the edge and NOTHING on screen says there are five. A reader sees three
+   and stops. 15rem can never divide the column evenly, so a cut-off neighbour
+   is always showing — the same thing that does this job on a phone, for no
+   new markup and no overlay that would have to be drawn twice for the two
+   palettes. */
+.shot { position: relative; margin: 0; flex: 1 1 0; min-width: 15rem; scroll-snap-align: start; }
 /* Too narrow to show five at any useful size, so show one and a bit — the
-   part-visible neighbour is what says the strip keeps going. */
-@media (max-width: 44rem) { .shot { flex: 0 0 76%; } }
+   part-visible neighbour is what says the strip keeps going.
+   AND THE FLOOR IS LIFTED HERE DELIBERATELY: 76% of a narrow column is less
+   than 15rem, so the desktop floor would win and quietly undo the
+   one-and-a-bit this rule exists for. */
+@media (max-width: 44rem) { .shot { flex: 0 0 76%; min-width: 0; } }
 .shot-open {
   display: block; width: 100%; padding: 0; border: 1px solid var(--line);
   border-radius: 6px; overflow: hidden; background: none; cursor: zoom-in;
