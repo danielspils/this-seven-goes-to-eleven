@@ -10,6 +10,11 @@
      are different errands, and on the instrument related controls sit together
      with air around the group.
 
+     THE LANDING PAGE'S PAIR CARRIES AN OS LINE UNDER EACH BEZEL AND THIS ONE
+     DOES NOT, DELIBERATELY. download-buttons.svg says why. Do not "restore"
+     it here for consistency: at this size .cap's 11px renders near 5px, and
+     NOTES and CONTACT have no OS to name.
+
      MAC and PC are inert while there is nothing to download: dark LED, no
      pointer. The dark LED is the message — on the instrument an unlit preset
      is one that is not active, so the panel says it without a caption.

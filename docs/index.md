@@ -107,16 +107,6 @@ Crumar Seven. Ecco: *This Seven Goes to Eleven*!
 
 <p class="mobile-note" id="dl-mobile" hidden>This is a Mac and PC desktop app. Open this page on your computer to download.</p>
 
-<!-- THE ONE THING A DOWNLOAD CANNOT RECOVER FROM. From 1.5.8 the Mac app is
-     built on Electron 45, which dropped macOS 12 — so on Monterey it mounts,
-     drags across, bounces once and dies, with nothing on screen saying why.
-     The update feed refuses to OFFER it to a Mac that cannot run it
-     (minimumSystemVersion in latest-mac.yml), but that only protects people
-     who already have the app. This page is the only path for everybody else
-     and it has no OS check, so it says so instead. -->
-The Mac app needs **macOS 13** or later.
-{: .mac-note}
-
 Windows may warn you the first few times — click **More info**, then **Run
 anyway**. It's signed; the warning fades as more people download.
 {: .win-note}

@@ -6,6 +6,29 @@
      Geometry is copied from panel-buttons.svg unchanged, so the two stay
      identical; only the viewBox is cropped to the MAC/PC pair and its legend.
 
+     ONE DELIBERATE DIFFERENCE FROM panel-buttons.svg, and it is the only one:
+     the OS lines under the bezels, and the taller viewBox that makes room for
+     them. The header pair does NOT get them and should not — there the two
+     buttons are navigation at under half this size, where .cap's 11px lands
+     near 5px and is not type any more; the DOWNLOAD legend above already says
+     what they are; and that pair also carries NOTES and CONTACT, which have
+     no OS to name. The sentence above about geometry still holds: nothing
+     about the buttons moved. If anything else ever diverges, add it here, or
+     this comment becomes the next stale line somebody trusts.
+
+     THE NUMBERS ARE NOT DERIVED AND WILL GO STALE ON THEIR OWN. They are
+     Electron's platform support, read from node_modules/electron/README.md at
+     the pinned 45.6.1 — "macOS (Ventura and up)" and "Windows (Windows 10 and
+     up)". Ventura is macOS 13; the number is the translation, the README
+     names the release. Nothing on this page can check them, so the next
+     Electron bump that moves a floor has to move these by hand.
+
+     WINDOWS 10 IS UNCHANGED AND IS STATED ANYWAY. Only the Mac floor moved
+     (Electron 44 dropped macOS 12, arriving here with 1.5.8). A floor named
+     under one button and nothing under the other reads as the other having no
+     requirement at all, which is the wrong thing to imply about a download.
+
+
      The gradient is defined again under its own id: both SVGs appear on the
      same page, and two elements sharing one id is how a fill silently resolves
      to the wrong gradient later.
@@ -13,7 +36,18 @@
      MAC and PC are inert while there is nothing to download — dark LED, no
      pointer, exactly as in the header. Filling in site.downloads wraps each in
      an <a> and lights it. -->
-<svg class="panel-buttons download-buttons" viewBox="4 -46 170 164" role="group"
+<!-- THE BOX GREW TWICE, AND THE BUTTONS DID NOT MOVE EITHER TIME.
+     164 -> 180 is 16 units BELOW the bezels, for the OS lines; height is auto
+     in CSS, so the box simply grows downward.
+     170 -> 174 is 4 units on the RIGHT, and it is not decorative: "Windows 10 +"
+     sets 78.2 units wide, centred on 137, so it reached x=176.1 against a right
+     edge at 174 and the "+" was clipped. An SVG viewport clips by default, so
+     that is a lost character rather than an overhang. Measured, not guessed —
+     "macOS 13 +" is 67.1 and never came close, which is why only one side moved.
+     .download-buttons's CSS width goes 172 -> 176px with it: 176/174 is the
+     same scale 172/170 was, so every button is drawn at exactly the size and
+     the position it had. Widening the box alone would have shrunk them 2%. -->
+<svg class="panel-buttons download-buttons" viewBox="4 -46 174 180" role="group"
      aria-label="Downloads">
   <defs><linearGradient id="bf2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e2e32"/><stop offset="1" stop-color="#18181b"/></linearGradient></defs>
 
@@ -33,6 +67,7 @@
     <circle class="led" cx="41" cy="42" r="5"/>
     {% if site.downloads.mac %}<rect class="hit" x="14" y="2" width="54" height="112" fill="transparent"/>{% endif %}
   {% if site.downloads.mac %}</a>{% else %}</g>{% endif %}
+  <text class="cap" x="41" y="128">macOS 13 +</text>
 
   {% if site.downloads.pc %}<a href="{{ site.downloads.pc }}" class="panel-btn btn-pc is-live">{% else %}<g class="panel-btn btn-pc is-soon">{% endif %}
     <text class="lbl" x="137" y="14">PC</text>
@@ -47,4 +82,8 @@
     <circle class="led" cx="137" cy="42" r="5"/>
     {% if site.downloads.pc %}<rect class="hit" x="110" y="2" width="54" height="112" fill="transparent"/>{% endif %}
   {% if site.downloads.pc %}</a>{% else %}</g>{% endif %}
+  <!-- OUTSIDE the <a>, both of them. Inside, the label would be part of the
+       link's hit area and would light the LED on hover — and a caption that
+       behaves like a button is a caption people click. -->
+  <text class="cap" x="137" y="128">Windows 10 +</text>
 </svg>

@@ -183,6 +183,16 @@ main { max-width: 46rem; margin: 0 auto; padding: 0 1.5rem 5rem; }
   letter-spacing: .04em; text-anchor: middle;
 }
 .panel-buttons .clavi-line { stroke: #d9c24a; stroke-width: 1; fill: none; }
+/* THE PANEL'S THIRD VOICE, under the two labels rather than beside them. The
+   type scale is .lbl-alt 21 (the DOWNLOAD legend) > .lbl 15 (MAC and PC) >
+   this, and the step down is doing the work: both of those are ITALIC and
+   bright — #d9c24a and #e8e8ea — so a line that is neither is read as
+   subordinate before it is read at all. Chosen from what the other two
+   already resolve to, not picked.
+   It carries the OS each button needs (download-buttons.svg). The rule was
+   already here, unused since ca7d2bb removed "(coming soon)" from under this
+   same pair at this same y — so this is the class coming back to its own job,
+   not a fourth one invented beside it. */
 .panel-buttons .cap {
   fill: #8d8d97; font-family: 'Archivo Narrow', Helvetica, Arial, sans-serif;
   font-weight: 700; font-size: 11px; letter-spacing: .04em; text-anchor: middle;
@@ -535,7 +545,11 @@ dialog.shot-modal img { display: block; width: 100%; height: auto; border-radius
    The header pair is untouched — there the two are navigation. */
 .download-buttons .btn-mac .lbl { fill: #4caf6d; }
 .download-buttons .btn-pc .lbl { fill: #5b8fd9; }
-.download-buttons { width: 172px; margin-left: 0; }
+/* 176, not 172, AND IT IS PAIRED WITH THE viewBox. The box gained 4 units on
+   the right so "Windows 10 +" would not clip; 176/174 is the scale 172/170
+   was, so the buttons are drawn at the size they always were. Change one of
+   these two numbers and the pair silently resizes. */
+.download-buttons { width: 176px; margin-left: 0; }
 .download-buttons .btn-face { fill: url(#bf2); }
 
 /* The SmartScreen warning, named before it happens. The certificate is real
@@ -561,12 +575,12 @@ dialog.shot-modal img { display: block; width: 100%; height: auto; border-radius
 }
 .mobile-note[hidden] { display: none; }
 
-/* ONE RULE, TWO NOTES, so they cannot drift into different voices. They are
-   the same kind of line — what to expect before you click — and the Mac one
-   is the harder requirement of the two: Windows' warning is a nuisance you
-   can click past, while macOS 12 simply will not open the app. */
-.win-note,
-.mac-note {
+/* NO .mac-note BESIDE THIS ONE. The macOS floor was a sentence here for about
+   an hour; it is now two words under the MAC button itself, in the panel's own
+   type (.cap in download-buttons.svg). This rule stayed because the SmartScreen
+   note is not a spec — it is advice about what Windows will DO, and a label
+   under a button cannot carry it. */
+.win-note {
   color: var(--muted); font-size: .9rem; line-height: 1.5;
   margin: 0 0 1.1rem; max-width: 32rem;
 }
