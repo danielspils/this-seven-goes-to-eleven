@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-06T16:18:48.624Z",
-  "lastSent": "2026-12-06T16:18:48.624Z",
+  "date": "2026-12-07T20:42:30.501Z",
+  "lastSent": "2026-12-07T20:42:30.501Z",
   "assets": {
     "518245243": {
       "name": "This-Seven-Goes-to-Eleven-1.0.0.dmg.blockmap",
@@ -485,7 +485,7 @@
     "837956129": {
       "name": "This-Seven-Goes-to-Eleven-1.5.7.dmg",
       "tag": "v1.5.7",
-      "count": 2
+      "count": 5
     },
     "837956134": {
       "name": "This-Seven-Goes-to-Eleven-1.5.7-universal-mac.zip",
@@ -505,12 +505,12 @@
     "837956143": {
       "name": "latest-mac.yml",
       "tag": "v1.5.7",
-      "count": 3
+      "count": 10
     },
     "837956206": {
       "name": "This-Seven-Goes-to-Eleven-1.5.7-x64-win.exe",
       "tag": "v1.5.7",
-      "count": 2
+      "count": 4
     },
     "837956209": {
       "name": "This-Seven-Goes-to-Eleven-1.5.7-x64-win.exe.blockmap",
@@ -521,11 +521,51 @@
       "name": "latest.yml",
       "tag": "v1.5.7",
       "count": 2
+    },
+    "844364442": {
+      "name": "This-Seven-Goes-to-Eleven-1.5.8.dmg.blockmap",
+      "tag": "v1.5.8",
+      "count": 1
+    },
+    "844364444": {
+      "name": "This-Seven-Goes-to-Eleven-1.5.8-universal-mac.zip.blockmap",
+      "tag": "v1.5.8",
+      "count": 2
+    },
+    "844364445": {
+      "name": "This-Seven-Goes-to-Eleven-1.5.8-universal-mac.zip",
+      "tag": "v1.5.8",
+      "count": 2
+    },
+    "844364446": {
+      "name": "This-Seven-Goes-to-Eleven-1.5.8.dmg",
+      "tag": "v1.5.8",
+      "count": 1
+    },
+    "844364449": {
+      "name": "latest-mac.yml",
+      "tag": "v1.5.8",
+      "count": 4
+    },
+    "844364495": {
+      "name": "This-Seven-Goes-to-Eleven-1.5.8-x64-win.exe.blockmap",
+      "tag": "v1.5.8",
+      "count": 1
+    },
+    "844364496": {
+      "name": "latest.yml",
+      "tag": "v1.5.8",
+      "count": 1
+    },
+    "844364501": {
+      "name": "This-Seven-Goes-to-Eleven-1.5.8-x64-win.exe",
+      "tag": "v1.5.8",
+      "count": 1
     }
   },
   "press": {
     "SG": 8,
-    "US": 131,
+    "US": 139,
     "IT": 3,
     "BR": 6,
     "CN": 4,
@@ -540,7 +580,7 @@
     "KR": 1,
     "CA": 16,
     "CL": 1,
-    "GB": 42,
+    "GB": 44,
     "NL": 8,
     "PL": 17,
     "T1": 71,
