@@ -31,12 +31,21 @@ Crumar Seven. Ecco: *This Seven Goes to Eleven*!
            JPEG instead, and the animation is never downloaded or started.
            The <img> stays an <img> on purpose — assets/js/shot.js finds each
            opener's image with querySelector('img'), so a <video> here would
-           return null and break the lightbox for all five shots. -->
+           return null and break the lightbox for all five shots.
+
+           AND THE ENLARGED VIEW NEEDS ITS OWN ANSWER. data-full is an
+           ATTRIBUTE: <picture> switches the thumbnail and cannot reach it, so
+           a reader who asked for less motion would meet the animation the
+           moment they clicked — full screen, which is the worst place for it.
+           data-full-still is the same shot as a PNG, and shot.js prefers it
+           under the same query. Nobody gets a bigger animation than the one
+           they were served. -->
       <picture>
         <source media="(prefers-reduced-motion: reduce)"
                 srcset="{{ '/assets/img/app-carousel-dark-still.jpg' | relative_url }}">
         <img src="{{ '/assets/img/app-carousel-dark.gif' | relative_url }}"
-             data-full="{{ '/assets/img/app-carousel-dark.png' | relative_url }}"
+             data-full="{{ '/assets/img/app-carousel-dark-full.gif' | relative_url }}"
+             data-full-still="{{ '/assets/img/app-carousel-dark.png' | relative_url }}"
              width="640" height="383" loading="lazy"
              alt="Dark theme, animated: the sound picker turns through the instruments on the connected Seven — an electric piano, a synth piano, then a vibraphone — each sliding out as the next comes forward, with the effects chain listed alongside.">
       </picture>
@@ -97,6 +106,16 @@ Crumar Seven. Ecco: *This Seven Goes to Eleven*!
 <p class="dl-version" id="dl-version" hidden></p>
 
 <p class="mobile-note" id="dl-mobile" hidden>This is a Mac and PC desktop app. Open this page on your computer to download.</p>
+
+<!-- THE ONE THING A DOWNLOAD CANNOT RECOVER FROM. From 1.5.8 the Mac app is
+     built on Electron 45, which dropped macOS 12 — so on Monterey it mounts,
+     drags across, bounces once and dies, with nothing on screen saying why.
+     The update feed refuses to OFFER it to a Mac that cannot run it
+     (minimumSystemVersion in latest-mac.yml), but that only protects people
+     who already have the app. This page is the only path for everybody else
+     and it has no OS check, so it says so instead. -->
+The Mac app needs **macOS 13** or later.
+{: .mac-note}
 
 Windows may warn you the first few times — click **More info**, then **Run
 anyway**. It's signed; the warning fades as more people download.

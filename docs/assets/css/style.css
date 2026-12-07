@@ -561,7 +561,12 @@ dialog.shot-modal img { display: block; width: 100%; height: auto; border-radius
 }
 .mobile-note[hidden] { display: none; }
 
-.win-note {
+/* ONE RULE, TWO NOTES, so they cannot drift into different voices. They are
+   the same kind of line — what to expect before you click — and the Mac one
+   is the harder requirement of the two: Windows' warning is a nuisance you
+   can click past, while macOS 12 simply will not open the app. */
+.win-note,
+.mac-note {
   color: var(--muted); font-size: .9rem; line-height: 1.5;
   margin: 0 0 1.1rem; max-width: 32rem;
 }

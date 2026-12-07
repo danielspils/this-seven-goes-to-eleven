@@ -32,18 +32,30 @@
   // full-size screenshots came to 1.5MB, all of it downloaded to draw
   // thumbnails a few hundred pixels wide — on a phone the dialog opened onto a
   // dimmed screen and sat there waiting for an image (Daniel, 2026-08-12).
-  const shots = openers.map((o) => {
-    const img = o.querySelector('img');
-    // currentSrc, NOT src, BECAUSE ONE OF THESE IS IN A <picture>. The first
-    // shot is an animated GIF with a reduced-motion <source> serving a still
-    // instead; `src` always reports the GIF, so a reader who asked for less
-    // motion would get the animation back the moment they opened the
-    // lightbox — in the one place it fills the screen. currentSrc is what the
-    // browser actually chose. It falls back to src for the plain <img> shots
-    // and for a currentSrc not yet resolved.
-    const thumb = img.currentSrc || img.src;
-    return { thumb, full: img.dataset.full || thumb, alt: img.alt };
-  });
+  // LESS MOTION HAS TO SURVIVE THE CLICK, and the two halves of a shot answer
+  // for it differently. The THUMBNAIL is handled by the browser: the first
+  // shot is an animated GIF inside a <picture> whose reduced-motion <source>
+  // serves a still JPEG, chosen before anything is fetched. The FULL image
+  // cannot be, because data-full is an attribute and <picture> does not reach
+  // attributes — so without this the reader who asked for less motion would
+  // get the animation handed straight back, full screen, which is the worst
+  // place to meet it. data-full-still is the same shot as a still, and it wins
+  // whenever the query matches.
+  const lessMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const shots = openers.map((o) => ({ el: o.querySelector('img'), alt: o.querySelector('img').alt }));
+
+  // BOTH ARE RESOLVED WHEN THE DIALOG OPENS, NOT WHEN THE PAGE LOADS. The
+  // setting can change while the page is open — macOS Reduce Motion is a
+  // switch in System Settings, not a build-time fact — and a value read once
+  // at startup would keep serving whatever was true then. currentSrc is what
+  // the browser actually chose for the thumbnail; it falls back to src for the
+  // four plain <img> shots and for a currentSrc not yet resolved.
+  const thumbOf = (shot) => shot.el.currentSrc || shot.el.src;
+  const fullOf = (shot) => {
+    const d = shot.el.dataset;
+    if (lessMotion.matches && d.fullStill) return d.fullStill;
+    return d.full || thumbOf(shot);
+  };
   let index = 0;
 
   const dialog = document.createElement('dialog');
@@ -65,13 +77,15 @@
     // behind it once it arrives. The guard matters: on a slow connection you
     // can page past a picture before it loads, and without it a late arrival
     // would replace whatever you had moved on to.
-    img.src = shot.thumb;
+    const thumb = thumbOf(shot);
+    const fullSrc = fullOf(shot);
+    img.src = thumb;
     img.alt = shot.alt;
     caption.textContent = shots.length > 1 ? `${index + 1} of ${shots.length}` : '';
-    if (shot.full !== shot.thumb) {
+    if (fullSrc !== thumb) {
       const full = new Image();
-      full.onload = () => { if (shots[index] === shot) img.src = shot.full; };
-      full.src = shot.full;
+      full.onload = () => { if (shots[index] === shot) img.src = fullSrc; };
+      full.src = fullSrc;
     }
   };
 
