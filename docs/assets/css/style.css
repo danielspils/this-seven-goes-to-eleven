@@ -588,13 +588,19 @@ dialog.shot-modal img { display: block; width: 100%; height: auto; border-radius
    The larger gap is the one toward the type rather than toward the hairline,
    deliberately: 15px bold italic needs more air than a 1px rule does.
 
-   IT FITS UNTIL A VERSION 15 CHARACTERS LONG. The bracket's legs are at
-   x=41 and x=137, and "Version 1.5.8" sets 77.9 units of ink centred on 89 —
-   8.3 and 8.9 clear of them. Measured up the ladder: 14 characters
-   ("Version 1.10.0", "Version 10.0.0") still clears by 4.1 either side;
-   16 ("Version 10.10.10") crosses both legs by 3.4 and would have to be
-   handled. Nothing on this page can notice that happening, so it is written
-   down here. Measured in the FALLBACK face — this site embeds no webfont, so
+   THE STRING IS "v 1.5.8", not "Version 1.5.8" (Daniel, 7 Dec 2026) — the
+   word was the longest thing in the staple and the least load-bearing, with
+   DOWNLOAD above it and the two OS labels below. download.js builds both;
+   the paragraph that stands in on a phone keeps the word, because there is
+   no bracket around it there to say what the number is.
+
+   ROOM IS NO LONGER THE CONSTRAINT IT WAS, and the measurement is kept
+   because it is the one that would be needed again. The bracket's legs are
+   at x=41 and x=137. "Version 1.5.8" set 77.9 units of ink centred on 89,
+   8.3 and 8.9 clear of them, and 16 characters ("Version 10.10.10") crossed
+   both legs by 3.4. Dropping the word takes about 40 units out, so nothing
+   this app can version to will reach the legs. Measured in the FALLBACK
+   face — this site embeds no webfont, so
    'Archivo Narrow' resolves only on a machine that has it installed and
    almost every visitor gets Helvetica, which is the wider of the two and
    therefore the one worth measuring. */

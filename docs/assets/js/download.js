@@ -69,7 +69,13 @@
       for (const button of buttons) {
         if (platformOf(button)) button.setAttribute('data-version', v.tag);
       }
-      if (panelLine) panelLine.textContent = `Version ${version}`;
+      // INSIDE THE BRACKET IT IS "v 1.5.8", not "Version 1.5.8" (Daniel,
+      // 7 Dec 2026). The legend above it already says DOWNLOAD and the two
+      // labels below say which OS, so the word was the longest thing in the
+      // staple and the least load-bearing. The paragraph keeps the word: it
+      // is the phone fallback, standing alone under the buttons with no
+      // bracket around it to say what the number is.
+      if (panelLine) panelLine.textContent = `v ${version}`;
       if (line) {
         line.textContent = `Version ${version}`;
         line.hidden = false;
