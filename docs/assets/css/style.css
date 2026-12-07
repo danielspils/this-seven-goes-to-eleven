@@ -552,19 +552,87 @@ dialog.shot-modal img { display: block; width: 100%; height: auto; border-radius
 .download-buttons { width: 176px; margin-left: 0; }
 .download-buttons .btn-face { fill: url(#bf2); }
 
+/* THE PANEL'S FOURTH VOICE, and the only one that is not the panel's own
+   lettering — because it is not a legend, it is a fact somebody came to read.
+   Derived from the three that surround it rather than picked:
+
+     .lbl-alt  21px  700  italic  #d9c24a   DOWNLOAD
+     .lbl      15px  700  italic  green/blue  MAC and PC
+     .cap      11px  700  upright #8d8d97   macOS 13 + / Windows 10 +
+     .ver      13px  400  upright var(--muted)
+
+   13 is the step between .cap and .lbl — the two voices it sits between —
+   and weight 400 is what keeps it subordinate at a size above .cap: every
+   other string in this drawing is 700, so NOT being bold is what reads as
+   quieter, the same way .cap's uprightness does against two italics.
+   var(--muted) is the page's own grey (#5f5f68), darker than .cap's #8d8d97
+   on this white page, which is the half of "subordinate but legible" that
+   size alone would have got backwards.
+
+   SCOPED TO .download-buttons, NOT .panel-buttons, unlike the three above.
+   The header pair must never acquire a version — it is navigation, and it is
+   on every page including the ones a release does not change — so the rule
+   cannot reach it rather than merely not being used by it.
+
+   THE BASELINE (y="-1" in the SVG) WAS MEASURED, NOT CALCULATED, and the
+   instrument matters: getBBox reports the EM box, and "Version 1.5.8" has no
+   descenders while MAC has nothing below its baseline, so the em boxes
+   overlap by 2.8 units while the drawing is perfectly clear. The numbers
+   below come from rasterising the painted drawing and scanning it for each
+   fill's exact colour:
+
+     crossbar, painted      -14.50 .. -13.63
+     version ink            -10.38 ..  -0.88     3.25 clear of the crossbar
+     MAC / PC cap top         3.00              3.88 clear below the version
+
+   The larger gap is the one toward the type rather than toward the hairline,
+   deliberately: 15px bold italic needs more air than a 1px rule does.
+
+   IT FITS UNTIL A VERSION 15 CHARACTERS LONG. The bracket's legs are at
+   x=41 and x=137, and "Version 1.5.8" sets 77.9 units of ink centred on 89 —
+   8.3 and 8.9 clear of them. Measured up the ladder: 14 characters
+   ("Version 1.10.0", "Version 10.0.0") still clears by 4.1 either side;
+   16 ("Version 10.10.10") crosses both legs by 3.4 and would have to be
+   handled. Nothing on this page can notice that happening, so it is written
+   down here. Measured in the FALLBACK face — this site embeds no webfont, so
+   'Archivo Narrow' resolves only on a machine that has it installed and
+   almost every visitor gets Helvetica, which is the wider of the two and
+   therefore the one worth measuring. */
+.download-buttons .ver {
+  fill: var(--muted); font-family: 'Archivo Narrow', Helvetica, Arial, sans-serif;
+  font-weight: 400; font-size: 13px; letter-spacing: .02em; text-anchor: middle;
+}
+
 /* The SmartScreen warning, named before it happens. The certificate is real
    but has no reputation yet, so early downloaders WILL see "Windows protected
    your PC" — and a warning nobody warned you about reads as "this is broken"
    (Daniel, 2026-08-17). Sits under the buttons, quieter than the donation
    line, because it only concerns half the visitors. */
-/* WHICH VERSION THE BUTTON WILL HAND YOU. Sits directly under the pair, in
-   the same muted voice as the SmartScreen note beneath it. Ships `hidden` and
-   is only revealed once the relay has answered — an absent version is a small
-   loss, a stale one is the thing worth avoiding. */
+/* WHICH VERSION THE BUTTON WILL HAND YOU — AND THIS PARAGRAPH IS NOW THE
+   NARROW-WIDTH HALF OF IT. The version moved into the drawing itself
+   (.download-buttons .ver, in the DOWNLOAD bracket). This did not simply go
+   with it, because .download-buttons carries .panel-buttons and that is
+   display:none below 46rem: moving the version into the SVG and deleting this
+   would have taken the version off every phone, which is where somebody is
+   most likely to be checking what they are about to install later.
+
+   SO IT IS HIDDEN WHERE THE DRAWING IS SHOWN, AND SHOWN WHERE THE DRAWING IS
+   HIDDEN, off the ONE query that hides the drawing. One breakpoint governs
+   both, so the version cannot end up in both places or in neither — which it
+   would if this were keyed on anything else, and `#dl-mobile` is the warning
+   there: that one is revealed by USER AGENT, so a desktop window dragged
+   under 737px shows no mobile note at all. Width is what hides the drawing,
+   so width is what has to reveal this.
+
+   Still ships `hidden` and is still only filled once the relay has answered.
+   `.dl-version[hidden]` outranks the media query on specificity, not on
+   order, so a silent relay leaves nothing at any width. */
 .dl-version {
+  display: none;
   color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums;
   margin: -.4rem 0 1.1rem;
 }
+@media (max-width: 46rem) { .dl-version { display: block; } }
 .dl-version[hidden] { display: none; }
 
 /* Phone/tablet only, revealed by download.js. Same muted voice as the lines

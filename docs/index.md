@@ -103,6 +103,13 @@ Crumar Seven. Ecco: *This Seven Goes to Eleven*!
   {% include download-buttons.svg %}
 </div>
 
+<!-- NOT DEAD, AND NOT A DUPLICATE. The version lives INSIDE the drawing above
+     (.ver in download-buttons.svg). This paragraph is the same string in the
+     one place the drawing cannot reach: .download-buttons carries
+     .panel-buttons, which is display:none below 737px, so on a phone the
+     drawing is not on the page at all. The stylesheet shows this exactly
+     where the drawing is hidden, off that same breakpoint. download.js fills
+     both. Delete this and the version disappears on every phone. -->
 <p class="dl-version" id="dl-version" hidden></p>
 
 <p class="mobile-note" id="dl-mobile" hidden>This is a Mac and PC desktop app. Open this page on your computer to download.</p>

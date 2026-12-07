@@ -6,15 +6,28 @@
      Geometry is copied from panel-buttons.svg unchanged, so the two stay
      identical; only the viewBox is cropped to the MAC/PC pair and its legend.
 
-     ONE DELIBERATE DIFFERENCE FROM panel-buttons.svg, and it is the only one:
-     the OS lines under the bezels, and the taller viewBox that makes room for
-     them. The header pair does NOT get them and should not — there the two
-     buttons are navigation at under half this size, where .cap's 11px lands
-     near 5px and is not type any more; the DOWNLOAD legend above already says
-     what they are; and that pair also carries NOTES and CONTACT, which have
-     no OS to name. The sentence above about geometry still holds: nothing
-     about the buttons moved. If anything else ever diverges, add it here, or
-     this comment becomes the next stale line somebody trusts.
+     TWO DELIBERATE DIFFERENCES FROM panel-buttons.svg, and they are the only
+     ones. The sentence above about geometry still holds for both: nothing
+     about the buttons moved either time.
+
+     1. THE OS LINES UNDER THE BEZELS, and the taller viewBox that makes room
+        for them. The header pair does NOT get them and should not — there the
+        two buttons are navigation at under half this size, where .cap's 11px
+        lands near 5px and is not type any more; the DOWNLOAD legend above
+        already says what they are; and that pair also carries NOTES and
+        CONTACT, which have no OS to name.
+
+     2. THE VERSION INSIDE THE DOWNLOAD BRACKET (.ver, filled at runtime).
+        The header pair does not get that either: it is on every page, so a
+        release would be changing a number in the header of all of them, and
+        there the errand is "take me to the download" rather than "tell me
+        what I am about to install". The `.ver` rule is scoped to
+        .download-buttons rather than .panel-buttons so it cannot reach that
+        file at all. This one needed no viewBox change — it sits in space the
+        box already had, between the bracket's feet and the MAC/PC labels.
+
+     If anything else ever diverges, add it here, or this comment becomes the
+     next stale line somebody trusts.
 
      THE NUMBERS ARE NOT DERIVED AND WILL GO STALE ON THEIR OWN. They are
      Electron's platform support, read from node_modules/electron/README.md at
@@ -53,6 +66,25 @@
 
   <text class="lbl-alt" x="89" y="-24">DOWNLOAD</text>
   <path class="clavi-line" d="M41 -4V-14H137V-4"/>
+
+  <!-- THE VERSION, INSIDE THE BRACKET. Daniel's placement: under the
+       crossbar (y=-14), above MAC and PC (y=14), on the legend's own centre
+       (x=89). The bracket is NOT broken or gapped for it — the path above is
+       the one it has always been, and this sits inside the staple it makes.
+       The baseline is measured, not arithmetic: see the .ver rule in
+       style.css for the two gaps it was set from.
+
+       EMPTY ON PURPOSE, AND IT STAYS EMPTY IF THE RELAY IS SILENT.
+       `assets/js/download.js` fills it from the tag the relay actually
+       resolved. No version string is written into this repo anywhere — a
+       hardcoded one is a lie waiting for the next release — and an empty
+       <text> draws nothing at all, so a relay that cannot answer leaves the
+       bracket looking exactly as it does today. That is why there is no
+       `hidden` attribute here and nothing to reveal.
+
+       THE HEADER PAIR HAS NO VERSION, same as the OS labels above: see the
+       note in panel-buttons.svg, which both divergences are recorded in. -->
+  <text class="ver" id="dl-version-panel" x="89" y="-1"></text>
 
   {% if site.downloads.mac %}<a href="{{ site.downloads.mac }}" class="panel-btn btn-mac is-live">{% else %}<g class="panel-btn btn-mac is-soon">{% endif %}
     <text class="lbl" x="41" y="14">MAC</text>

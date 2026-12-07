@@ -10,10 +10,21 @@
      are different errands, and on the instrument related controls sit together
      with air around the group.
 
-     THE LANDING PAGE'S PAIR CARRIES AN OS LINE UNDER EACH BEZEL AND THIS ONE
-     DOES NOT, DELIBERATELY. download-buttons.svg says why. Do not "restore"
-     it here for consistency: at this size .cap's 11px renders near 5px, and
-     NOTES and CONTACT have no OS to name.
+     THE LANDING PAGE'S PAIR CARRIES AN OS LINE UNDER EACH BEZEL AND A
+     VERSION INSIDE ITS BRACKET; THIS ONE CARRIES NEITHER, DELIBERATELY.
+     download-buttons.svg says why for both. Do not "restore" either here for
+     consistency:
+
+       • the OS lines — at this size .cap's 11px renders near 5px, and NOTES
+         and CONTACT have no OS to name.
+       • the version — this pair is on EVERY page, and a release changes a
+         number in the header of all of them. It is navigation here: the
+         errand is "take me to the download", not "tell me what I am about to
+         install". The `.ver` rule is scoped to .download-buttons so it cannot
+         reach this file even if somebody adds the element.
+
+     Everything else is still copied from here UNCHANGED, and both of those
+     sit in space the viewBox already had — no geometry moved for either.
 
      MAC and PC are inert while there is nothing to download: dark LED, no
      pointer. The dark LED is the message — on the instrument an unlit preset

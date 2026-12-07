@@ -30,9 +30,25 @@
   // release never needs a site edit. A hardcoded version is a lie waiting for
   // the next release.
   //
-  // If the relay cannot answer, the line stays hidden and the page says
+  // If the relay cannot answer, nothing is filled in and the page says
   // nothing. An absent version is a small loss; a WRONG one, left over from a
   // previous release, is the thing worth avoiding.
+  //
+  // TWO DESTINATIONS, ONE STRING, AND THE SECOND IS NOT A DUPLICATE OF THE
+  // FIRST. `#dl-version-panel` is a <text> inside the download drawing, where
+  // Daniel's design puts it: in the DOWNLOAD bracket, above MAC and PC. Empty
+  // it draws nothing, so a silent relay leaves the bracket untouched — no
+  // `hidden`, nothing to reveal.
+  //
+  // `#dl-version` is the paragraph under the buttons, and it survives for one
+  // reason: .download-buttons carries .panel-buttons, which is display:none
+  // below 737px, so ON A PHONE THE DRAWING IS NOT ON THE PAGE AT ALL. The
+  // stylesheet shows the paragraph exactly where the drawing is hidden, off
+  // the same breakpoint, so the version is in one place or the other and
+  // never in both or in neither. Both are filled here because which one is
+  // visible is a question about the viewport, which CSS answers and this file
+  // should not try to.
+  const panelLine = document.getElementById('dl-version-panel');
   const line = document.getElementById('dl-version');
   const buttons = [...document.querySelectorAll('a.panel-btn, a.dl-link')];
 
@@ -53,6 +69,7 @@
       for (const button of buttons) {
         if (platformOf(button)) button.setAttribute('data-version', v.tag);
       }
+      if (panelLine) panelLine.textContent = `Version ${version}`;
       if (line) {
         line.textContent = `Version ${version}`;
         line.hidden = false;
