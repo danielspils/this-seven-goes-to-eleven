@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-09T22:19:41.937Z",
+ "generated": "2026-12-10T05:42:36.460Z",
  "meaning": {
   "downloads": "Completed downloads counted by GitHub. No geography.",
   "updates": "The macOS updater fetching the zip — not a person installing.",
   "active": "Installs that opened the app that day. One ping per install per day, no identifier. Not users, not people, not sales."
  },
  "downloads": {
-  "mac": 243,
+  "mac": 244,
   "pc": 218,
   "upd": 33,
   "series": [
@@ -693,6 +693,12 @@
     "mac": 243,
     "pc": 218,
     "upd": 33
+   },
+   {
+    "date": "2026-12-10",
+    "mac": 244,
+    "pc": 218,
+    "upd": 33
    }
   ]
  },
@@ -737,7 +743,7 @@
   {
    "name": "This-Seven-Goes-to-Eleven-1.5.8.dmg",
    "tag": "v1.5.8",
-   "count": 6,
+   "count": 7,
    "published": "2026-12-07T07:16:02Z"
   },
   {
