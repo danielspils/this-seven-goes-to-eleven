@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-10T05:42:25.260Z",
+  "date": "2026-12-10T23:59:14.281Z",
   "lastSent": "2026-12-10T05:42:25.260Z",
   "assets": {
     "518245243": {
@@ -545,7 +545,7 @@
     "844364449": {
       "name": "latest-mac.yml",
       "tag": "v1.5.8",
-      "count": 7
+      "count": 9
     },
     "844364495": {
       "name": "This-Seven-Goes-to-Eleven-1.5.8-x64-win.exe.blockmap",
