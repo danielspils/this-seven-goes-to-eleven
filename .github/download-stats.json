@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-14T05:39:59.394Z",
-  "lastSent": "2026-12-14T05:39:59.394Z",
+  "date": "2026-12-15T03:29:28.649Z",
+  "lastSent": "2026-12-15T03:29:28.649Z",
   "assets": {
     "518245243": {
       "name": "This-Seven-Goes-to-Eleven-1.0.0.dmg.blockmap",
@@ -540,7 +540,7 @@
     "844364446": {
       "name": "This-Seven-Goes-to-Eleven-1.5.8.dmg",
       "tag": "v1.5.8",
-      "count": 12
+      "count": 13
     },
     "844364449": {
       "name": "latest-mac.yml",
@@ -560,14 +560,14 @@
     "844364501": {
       "name": "This-Seven-Goes-to-Eleven-1.5.8-x64-win.exe",
       "tag": "v1.5.8",
-      "count": 3
+      "count": 5
     }
   },
   "press": {
     "SG": 8,
     "US": 146,
     "IT": 4,
-    "BR": 6,
+    "BR": 7,
     "CN": 4,
     "FI": 2,
     "FR": 9,
@@ -582,7 +582,7 @@
     "CL": 1,
     "GB": 48,
     "NL": 8,
-    "PL": 17,
+    "PL": 19,
     "T1": 71,
     "ZA": 1,
     "BD": 2,
