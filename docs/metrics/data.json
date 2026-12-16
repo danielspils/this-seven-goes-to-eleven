@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T17:54:26.001Z",
+ "generated": "2026-12-16T22:38:03.796Z",
  "meaning": {
   "downloads": "Completed downloads counted by GitHub. No geography.",
   "updates": "The macOS updater fetching the zip — not a person installing.",
@@ -743,7 +743,7 @@
   {
    "name": "latest-mac.yml",
    "tag": "v1.5.8",
-   "count": 23,
+   "count": 24,
    "published": "2026-12-07T07:16:02Z"
   },
   {
