@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T13:46:40.968Z",
+ "generated": "2026-12-18T19:45:29.503Z",
  "meaning": {
   "downloads": "Completed downloads counted by GitHub. No geography.",
   "updates": "The macOS updater fetching the zip — not a person installing.",
@@ -755,7 +755,7 @@
   {
    "name": "latest-mac.yml",
    "tag": "v1.5.8",
-   "count": 24,
+   "count": 25,
    "published": "2026-12-07T07:16:02Z"
   },
   {
@@ -791,7 +791,7 @@
   {
    "name": "This-Seven-Goes-to-Eleven-1.5.8.dmg",
    "tag": "v1.5.8",
-   "count": 16,
+   "count": 17,
    "published": "2026-12-07T07:16:02Z"
   },
   {
