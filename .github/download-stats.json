@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-17T14:13:36.289Z",
-  "lastSent": "2026-12-17T14:13:36.289Z",
+  "date": "2026-12-18T13:46:28.547Z",
+  "lastSent": "2026-12-18T13:46:28.547Z",
   "assets": {
     "518245243": {
       "name": "This-Seven-Goes-to-Eleven-1.0.0.dmg.blockmap",
@@ -550,17 +550,17 @@
     "844364495": {
       "name": "This-Seven-Goes-to-Eleven-1.5.8-x64-win.exe.blockmap",
       "tag": "v1.5.8",
-      "count": 1
+      "count": 2
     },
     "844364496": {
       "name": "latest.yml",
       "tag": "v1.5.8",
-      "count": 1
+      "count": 2
     },
     "844364501": {
       "name": "This-Seven-Goes-to-Eleven-1.5.8-x64-win.exe",
       "tag": "v1.5.8",
-      "count": 8
+      "count": 9
     }
   },
   "press": {
