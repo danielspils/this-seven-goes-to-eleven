@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T13:12:39.489Z",
+ "generated": "2026-12-20T19:19:29.544Z",
  "meaning": {
   "downloads": "Completed downloads counted by GitHub. No geography.",
   "updates": "The macOS updater fetching the zip — not a person installing.",
@@ -791,7 +791,7 @@
   {
    "name": "This-Seven-Goes-to-Eleven-1.5.8-x64-win.exe",
    "tag": "v1.5.8",
-   "count": 10,
+   "count": 11,
    "published": "2026-12-07T07:16:02Z"
   },
   {
@@ -803,7 +803,7 @@
   {
    "name": "This-Seven-Goes-to-Eleven-1.5.8.dmg",
    "tag": "v1.5.8",
-   "count": 20,
+   "count": 21,
    "published": "2026-12-07T07:16:02Z"
   },
   {
