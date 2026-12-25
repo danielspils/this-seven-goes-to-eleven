@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T20:39:04.620Z",
+ "generated": "2026-12-25T14:41:43.389Z",
  "meaning": {
   "downloads": "Completed downloads counted by GitHub. No geography.",
   "updates": "The macOS updater fetching the zip — not a person installing.",
@@ -7,7 +7,7 @@
  },
  "downloads": {
   "mac": 261,
-  "pc": 230,
+  "pc": 232,
   "upd": 33,
   "series": [
    {
@@ -783,6 +783,12 @@
     "mac": 261,
     "pc": 230,
     "upd": 33
+   },
+   {
+    "date": "2026-12-25",
+    "mac": 261,
+    "pc": 232,
+    "upd": 33
    }
   ]
  },
@@ -797,7 +803,7 @@
   {
    "name": "latest.yml",
    "tag": "v1.5.8",
-   "count": 4,
+   "count": 5,
    "published": "2026-12-07T07:16:02Z"
   },
   {
@@ -815,7 +821,7 @@
   {
    "name": "This-Seven-Goes-to-Eleven-1.5.8-x64-win.exe",
    "tag": "v1.5.8",
-   "count": 13,
+   "count": 15,
    "published": "2026-12-07T07:16:02Z"
   },
   {
@@ -1463,15 +1469,15 @@
  ],
  "active": {
   "reachable": true,
-  "total": 59,
+  "total": 60,
   "byMonth": {
    "2026-09": 16,
    "2026-10": 13,
    "2026-11": 20,
-   "2026-12": 10
+   "2026-12": 11
   },
   "byCountry": {
-   "US": 53,
+   "US": 54,
    "PL": 1,
    "DE": 4,
    "IT": 1
@@ -1479,7 +1485,7 @@
   "window": {
    "reachable": true,
    "days": 90,
-   "total": 44,
+   "total": 45,
    "byDay": {
     "20260928": 1,
     "20261001": 1,
@@ -1513,16 +1519,16 @@
     "20261211": 2,
     "20261213": 1,
     "20261218": 1,
-    "20261224": 1
+    "20261224": 2
    },
    "byVersion": {
     "1.5.5": 22,
     "1.5.6": 15,
     "1.5.7": 2,
-    "1.5.8": 5
+    "1.5.8": 6
    },
    "byPlatform": {
-    "win": 18,
+    "win": 19,
     "mac": 26
    }
   }
