@@ -202,3 +202,36 @@ test('an ordinary ping, or a first that is not literally true, counts no install
     assert.deepEqual(inKeys(env), [], `first=${JSON.stringify(first)}`);
   }
 });
+
+// ── Pressed both buttons (2026-12-26) ──────────────────────────────────
+const DESK = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/605.1.15';
+const fromIp = (ip, ua = DESK) => ({
+  headers: { get: (h) => ({ 'user-agent': ua, 'sec-fetch-mode': 'navigate', 'cf-connecting-ip': ip })[h.toLowerCase()] ?? null },
+  cf: { country: 'US' },
+});
+const counts = (env) => Object.fromEntries([...env._store].filter(([k]) => k.startsWith('dl:')).map(([k, v]) => [k.split(':')[2], v]));
+
+test('Mac then PC from one visitor: neither counted, the second gets the releases page', async () => {
+  const env = fakeEnv(); env._store.set('dlurl:pc', 'https://example.test/app.exe');
+  const ctx = fakeCtx();
+  const a = await handleDownload(fromIp('1.2.3.4'), env, ctx, 'mac'); await ctx.settle();
+  assert.equal(a.headers.get('location'), 'https://example.test/app.dmg', 'the first press gets its file');
+  const b = await handleDownload(fromIp('1.2.3.4'), env, ctx, 'pc'); await ctx.settle();
+  assert.match(b.headers.get('location'), /\/releases\/latest$/);
+  assert.deepEqual(counts(env), { mac: '0' }, 'the first press is uncounted too');
+});
+
+test('two different visitors pressing different buttons both count', async () => {
+  const env = fakeEnv(); env._store.set('dlurl:pc', 'https://example.test/app.exe');
+  const ctx = fakeCtx();
+  await handleDownload(fromIp('1.1.1.1'), env, ctx, 'mac'); await ctx.settle();
+  await handleDownload(fromIp('2.2.2.2'), env, ctx, 'pc'); await ctx.settle();
+  assert.deepEqual(counts(env), { mac: '1', pc: '1' });
+});
+
+test('the same button twice is not a pair', async () => {
+  const env = fakeEnv(); const ctx = fakeCtx();
+  await handleDownload(fromIp('3.3.3.3'), env, ctx, 'mac'); await ctx.settle();
+  await handleDownload(fromIp('3.3.3.3'), env, ctx, 'mac'); await ctx.settle();
+  assert.deepEqual(counts(env), { mac: '2' });
+});

@@ -449,6 +449,54 @@ async function countDownload(env, platform, country) {
   await bump(`dlm:${month}:${platform}:${country}`, null);   // permanent
 }
 
+// PRESSED BOTH BUTTONS (2026-12-26). From about 20 Dec a bot running a real
+// browser passed every rule above and pressed Mac and PC together in every
+// country (US 7/7, NL 3/3, DE 3/3 in one day). A person downloads for the
+// computer in front of them; nobody takes both. So the first press from a
+// visitor is remembered for ten minutes, and if the OTHER platform's button is
+// pressed in that time, both presses are uncounted and the second goes to the
+// releases page. The first press already got its installer — that cannot be
+// taken back — but it no longer counts. "Visitor" is a salted hash of address
+// plus user agent, kept only in that ten-minute key; the address itself is
+// never stored. KV is eventually consistent across locations, so a pair split
+// across two Cloudflare sites can slip through; within one site it is caught.
+const PAIR_TTL_SECONDS = 600;
+const PAIR_SALT = 'seven-pair-v1:';
+async function visitorHash(request) {
+  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+  const ua = request.headers.get('user-agent') || '';
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(PAIR_SALT + ip + '|' + ua));
+  return [...new Uint8Array(digest)].slice(0, 12).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+async function uncountDownload(env, platform, country) {
+  const day = today();
+  const month = new Date().toISOString().slice(0, 7);
+  const drop = async (key, ttl) => {
+    const n = Number(await env.PINGS.get(key)) || 0;
+    if (n > 0) await env.PINGS.put(key, String(n - 1), ttl ? { expirationTtl: ttl } : undefined);
+  };
+  await drop(`dl:${day}:${platform}:${country}`, PING_TTL_SECONDS);
+  await drop(`dlm:${month}:${platform}:${country}`, null);
+}
+// Returns true when this press completes a Mac+PC pair (or follows one).
+async function pressedBoth(request, env, ctx, platform, country) {
+  const key = `pair:${await visitorHash(request)}`;
+  const prev = await env.PINGS.get(key);
+  if (prev === 'paired') return true;
+  if (prev) {
+    const [prevPlatform, prevCountry] = prev.split(':');
+    if (prevPlatform !== platform) {
+      await env.PINGS.put(key, 'paired', { expirationTtl: PAIR_TTL_SECONDS });
+      const undo = uncountDownload(env, prevPlatform, prevCountry);
+      if (ctx) ctx.waitUntil(undo.catch(() => {})); else await undo;
+      return true;
+    }
+    return false;
+  }
+  await env.PINGS.put(key, `${platform}:${country}`, { expirationTtl: PAIR_TTL_SECONDS });
+  return false;
+}
+
 export async function handleDownload(request, env, ctx, platform, count = true) {
   const country = (request.cf && request.cf.country) || 'XX';
   const ua = request.headers.get('user-agent') || '';
@@ -458,7 +506,12 @@ export async function handleDownload(request, env, ctx, platform, count = true) 
   // 2/2 matched the next day's 2/2 downloads exactly. Cloudflare marks Tor as
   // country "T1". A real Tor user lands on the releases page, one click from
   // the installer, and "Tor network" was never a location anyway.
-  const human = countsAsPress(ua) && country !== 'T1' && isRealNavigation(request);
+  let human = countsAsPress(ua) && country !== 'T1' && isRealNavigation(request);
+  // A link check (HEAD, count=false) never takes part in pairing.
+  if (human && count) {
+    try { if (await pressedBoth(request, env, ctx, platform, country)) human = false; }
+    catch { /* a KV hiccup must never cost a download */ }
+  }
   // Only a counted press is resolved to the installer. See "WHAT A FILTERED
   // REQUEST GETS" above countsAsPress.
   const url = human ? await resolveDownload(env, platform) : DL_FALLBACK;
