@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T21:23:36.031Z",
+ "generated": "2027-01-01T15:45:48.095Z",
  "meaning": {
   "downloads": "Completed downloads counted by GitHub. No geography.",
   "updates": "The macOS updater fetching the zip — not a person installing.",
@@ -7,8 +7,8 @@
  },
  "downloads": {
   "mac": 267,
-  "pc": 235,
-  "upd": 35,
+  "pc": 236,
+  "upd": 37,
   "series": [
    {
     "date": "2026-08-18",
@@ -825,6 +825,12 @@
     "mac": 267,
     "pc": 235,
     "upd": 35
+   },
+   {
+    "date": "2027-01-01",
+    "mac": 267,
+    "pc": 236,
+    "upd": 37
    }
   ]
  },
@@ -845,7 +851,7 @@
   {
    "name": "This-Seven-Goes-to-Eleven-1.5.8-universal-mac.zip",
    "tag": "v1.5.8",
-   "count": 5,
+   "count": 7,
    "published": "2026-12-07T07:16:02Z"
   },
   {
@@ -857,7 +863,7 @@
   {
    "name": "This-Seven-Goes-to-Eleven-1.5.8-x64-win.exe",
    "tag": "v1.5.8",
-   "count": 18,
+   "count": 19,
    "published": "2026-12-07T07:16:02Z"
   },
   {
